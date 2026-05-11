@@ -11,6 +11,8 @@ spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
 
+api.security.token.secret=
+
 # Servidor (opcional)
 server.port=8080
 
