@@ -1,6 +1,7 @@
 package com.over.newsalesapi.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.over.newsalesapi.model.Usuario;
@@ -15,10 +16,20 @@ public class UsuarioService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    @Transactional
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     public Usuario criarUsuario(Usuario usuario) {
+        String senhaCriptografada = passwordEncoder.encode(usuario.getPassword());
+        usuario.setPassword(senhaCriptografada);
+
+        if (usuario.getRole() == null) {
+            usuario.setRole("ROLE_USER");
+        }
+
         return usuarioRepository.save(usuario);
     }
+
 
     public Optional<Usuario> obterPorId(Long id) {
         return usuarioRepository.findById(id);
