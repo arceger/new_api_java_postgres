@@ -8947,3 +8947,40 @@ org.postgresql.util.PSQLException: ERROR: duplicate key value violates unique co
 2026-05-13 22:20:01 INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
 2026-05-13 22:20:01 INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
 2026-05-13 22:20:01 INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2026-05-13 22:28:45 INFO  org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'
+2026-05-13 22:28:45 INFO  org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-13 22:28:45 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-13 22:28:46 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-05-13 22:37:21 INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+2026-05-13 22:37:21 INFO  com.over.newsalesapi.NewsalesapiApplication - Starting NewsalesapiApplication on MacBookAir.lan with PID 36875 (/Users/user/Documents/new_api_java_postgres/target/classes started by user in /Users/user/Documents/new_api_java_postgres)
+2026-05-13 22:37:21 INFO  com.over.newsalesapi.NewsalesapiApplication - No active profile set, falling back to default profiles: default
+2026-05-13 22:37:22 INFO  org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-13 22:37:22 INFO  org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 18ms. Found 4 JPA repository interfaces.
+2026-05-13 22:37:22 INFO  org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-05-13 22:37:22 INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-13 22:37:22 INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-13 22:37:22 INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.46]
+2026-05-13 22:37:22 INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-13 22:37:22 INFO  org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 718 ms
+2026-05-13 22:37:22 INFO  org.hibernate.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-13 22:37:22 INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.4.32.Final
+2026-05-13 22:37:22 INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-05-13 22:37:22 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-13 22:37:24 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-13 22:37:24 INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQLDialect
+2026-05-13 22:37:28 INFO  org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-05-13 22:37:28 INFO  org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-13 22:37:28 WARN  org.springframework.boot.autoconfigure.orm.jpa.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-13 22:37:29 INFO  org.springframework.security.web.DefaultSecurityFilterChain - Creating filter chain: any request, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2f1b8770, org.springframework.security.web.context.SecurityContextPersistenceFilter@3f119b55, org.springframework.security.web.header.HeaderWriterFilter@376c5950, org.springframework.security.web.authentication.logout.LogoutFilter@2bc52b08, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@fefd4a2, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1ebcfcf1, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@74fd5fb0, org.springframework.security.web.session.SessionManagementFilter@7f72855d, org.springframework.security.web.access.ExceptionTranslationFilter@1f8a1b, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@4b8466c2]
+2026-05-13 22:37:29 INFO  org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Initializing ExecutorService 'applicationTaskExecutor'
+2026-05-13 22:37:29 INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-13 22:37:29 INFO  org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-05-13 22:37:29 INFO  com.over.newsalesapi.NewsalesapiApplication - Started NewsalesapiApplication in 7.635 seconds (JVM running for 8.07)
+2026-05-13 22:37:29 INFO  com.over.newsalesapi.NewsalesapiApplication - INICIANDO APLICACAO..
+2026-05-13 22:38:10 INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-13 22:38:10 INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-13 22:38:10 INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2026-05-13 22:38:32 INFO  org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'
+2026-05-13 22:38:32 INFO  org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-13 22:38:32 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-13 22:38:34 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

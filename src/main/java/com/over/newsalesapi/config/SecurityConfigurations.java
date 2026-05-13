@@ -29,6 +29,7 @@ public class SecurityConfigurations extends WebSecurityConfigurerAdapter {
                 .and().authorizeRequests()
                 .antMatchers(HttpMethod.POST, "/auth/login").permitAll()
                 .antMatchers(HttpMethod.POST, "/auth/register").permitAll()
+                .antMatchers(HttpMethod.GET, "/auth/health").permitAll()
                 .antMatchers(HttpMethod.POST, "/usuarios").permitAll()
                 .anyRequest().authenticated();
     }
