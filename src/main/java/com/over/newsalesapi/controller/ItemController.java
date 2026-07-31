@@ -1,12 +1,12 @@
 package com.over.newsalesapi.controller;
 
+import com.over.newsalesapi.model.Item;
+import com.over.newsalesapi.service.ItemService;
+import com.over.newsalesapi.service.StockMovementService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.over.newsalesapi.model.Item;
-import com.over.newsalesapi.service.ItemService;
-import com.over.newsalesapi.service.StockMovementService;
 
 import java.util.List;
 import java.util.Optional;

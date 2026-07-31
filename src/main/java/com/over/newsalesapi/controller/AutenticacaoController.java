@@ -5,7 +5,6 @@ import com.over.newsalesapi.dto.DadosTokenJWT;
 import com.over.newsalesapi.model.Usuario;
 import com.over.newsalesapi.service.TokenService;
 import com.over.newsalesapi.service.UsuarioService;
-import lombok.var;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;

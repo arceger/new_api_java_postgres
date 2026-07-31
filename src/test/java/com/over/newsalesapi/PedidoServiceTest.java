@@ -1,25 +1,25 @@
 package com.over.newsalesapi;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.*;
-
-import java.util.Optional;
-
-import javax.transaction.Transactional;
-
-import com.over.newsalesapi.service.PedidoService;
 import com.over.newsalesapi.model.Item;
 import com.over.newsalesapi.model.Pedido;
 import com.over.newsalesapi.model.Usuario;
 import com.over.newsalesapi.repository.ItemRepository;
 import com.over.newsalesapi.repository.PedidoRepository;
 import com.over.newsalesapi.repository.UsuarioRepository;
+import com.over.newsalesapi.service.PedidoService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.annotation.Rollback;
+
+import javax.transaction.Transactional;
+import java.util.Optional;
+
+import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.any;
+import static org.mockito.Mockito.when;
 
 
 @SpringBootTest

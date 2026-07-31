@@ -1,18 +1,18 @@
 package com.over.newsalesapi.service;
 
+import com.over.newsalesapi.model.Item;
+import com.over.newsalesapi.model.Pedido;
+import com.over.newsalesapi.model.StatusPedido;
+import com.over.newsalesapi.model.Usuario;
+import com.over.newsalesapi.repository.ItemRepository;
+import com.over.newsalesapi.repository.PedidoRepository;
+import com.over.newsalesapi.repository.StockMovementRepository;
+import com.over.newsalesapi.repository.UsuarioRepository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.over.newsalesapi.model.Pedido;
-import com.over.newsalesapi.model.Item;
-import com.over.newsalesapi.model.Usuario;
-import com.over.newsalesapi.model.StatusPedido;
-import com.over.newsalesapi.repository.PedidoRepository;
-import com.over.newsalesapi.repository.StockMovementRepository;
-import com.over.newsalesapi.repository.ItemRepository;
-import com.over.newsalesapi.repository.UsuarioRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -38,20 +38,42 @@ public class PedidoService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
+    // public Pedido criarPedido(Pedido pedido, Usuario usuario)
+
     @Transactional
-    public Pedido criarPedido(Pedido pedido) {
-        // Carregando detalhes completos de Item e Usuario
-        Item item = itemRepository.findById(pedido.getItem().getId()).orElseThrow(() -> new RuntimeException("Item não encontrado"));
-        Usuario usuario = usuarioRepository.findById(pedido.getUsuario().getId()).orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
+    public Pedido criarPedido(Pedido pedido, Usuario usuarioLogado) {
+
+        // Carrega o Item completo do banco
+        Item item = itemRepository.findById(pedido.getItem().getId())
+                .orElseThrow(() -> new RuntimeException("Item não encontrado"));
+
+        // Ignora qualquer usuário enviado no JSON
         pedido.setItem(item);
-        pedido.setUsuario(usuario);
+        pedido.setUsuario(usuarioLogado);
 
         pedido.setCreationDate(LocalDateTime.now());
 
         Pedido novoPedido = pedidoRepository.save(pedido);
+
         verificarEstoque(novoPedido);
+
         return novoPedido;
     }
+
+//    @Transactional
+//    public Pedido criarPedido(Pedido pedido) {
+//        // Carregando detalhes completos de Item e Usuario
+//        Item item = itemRepository.findById(pedido.getItem().getId()).orElseThrow(() -> new RuntimeException("Item não encontrado"));
+//        Usuario usuario = usuarioRepository.findById(pedido.getUsuario().getId()).orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
+//        pedido.setItem(item);
+//        pedido.setUsuario(usuario);
+//
+//        pedido.setCreationDate(LocalDateTime.now());
+//
+//        Pedido novoPedido = pedidoRepository.save(pedido);
+//        verificarEstoque(novoPedido);
+//        return novoPedido;
+//    }
 
     public Optional<Pedido> obterPorId(Long id) {
         return pedidoRepository.findById(id);

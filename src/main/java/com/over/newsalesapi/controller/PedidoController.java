@@ -1,13 +1,16 @@
 package com.over.newsalesapi.controller;
 
+import com.over.newsalesapi.dto.CriarPedidoDTO;
+import com.over.newsalesapi.model.Item;
+import com.over.newsalesapi.model.Pedido;
+import com.over.newsalesapi.model.Usuario;
+import com.over.newsalesapi.service.PedidoService;
+import com.over.newsalesapi.service.StockMovementService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import com.over.newsalesapi.model.Item;
-import com.over.newsalesapi.model.Pedido;
-import com.over.newsalesapi.service.PedidoService;
-import com.over.newsalesapi.service.StockMovementService;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,10 +26,21 @@ public class PedidoController {
     private StockMovementService stockMovementService;
 
     @PostMapping
-    public ResponseEntity<Pedido> criarPedido(@RequestBody Pedido pedido) {
-        Pedido novoPedido = pedidoService.criarPedido(pedido);
+    public ResponseEntity<Pedido> criarPedido(
+            @RequestBody Pedido pedido,
+            @AuthenticationPrincipal Usuario usuario) {
+
+        Pedido novoPedido = pedidoService.criarPedido(pedido, usuario);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(novoPedido);
     }
+
+//    @PostMapping
+//    public ResponseEntity<Pedido> criarPedido(@RequestBody Pedido pedido) {
+//        Pedido novoPedido = pedidoService.criarPedido(pedido);
+//        return ResponseEntity.status(HttpStatus.CREATED).body(novoPedido);
+//    }
+
 
     @GetMapping("/{id}")
     public ResponseEntity<Pedido> obterPedido(@PathVariable Long id) {

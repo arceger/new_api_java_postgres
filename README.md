@@ -196,6 +196,12 @@ POST http://localhost:8080/itens/estoque/adicionar?itemId=1&quantidade=50
 
 ## Informações Adicionais
 
+### documentacao
+
+- http://localhost:8080/swagger-ui/index.html
+
+- http://localhost:8080/v3/api-docs
+
 - A data de criação do pedido é automaticamente definida para a data/hora do sistema.
 - O status do pedido é atualizado para "COMPLETO" quando o estoque é suficiente, caso contrário, fica como "PENDENTE".
 - Os logs são gravados no arquivo `app.log` na pasta `logs`.

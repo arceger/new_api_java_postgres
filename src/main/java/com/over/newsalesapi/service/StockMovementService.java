@@ -1,12 +1,12 @@
 package com.over.newsalesapi.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import com.over.newsalesapi.model.Item;
 import com.over.newsalesapi.model.Pedido;
 import com.over.newsalesapi.model.StockMovement;
 import com.over.newsalesapi.repository.StockMovementRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
